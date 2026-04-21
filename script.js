@@ -1,38 +1,58 @@
-
-function login() {
-    let user = document.getElementById("username").value;
-    let pass = document.getElementById("password").value;
-
-    if(user === "admin" && pass === "1234") {
-        document.getElementById("mainApp").style.display = "block";
-    } else {
-        alert("Wrong login");
-    }
+body {
+  font-family: Arial;
+  text-align: center;
+  background: #f4f6f9;
 }
 
-function addTask() {
-    let input = document.getElementById("taskInput");
-    let task = input.value;
-
-    let tasks = JSON.parse(localStorage.getItem("tasks")) || [];
-    tasks.push(task);
-    localStorage.setItem("tasks", JSON.stringify(tasks));
-
-    showTasks();
-    input.value = "";
+h1 {
+  color: #333;
 }
 
-function showTasks() {
-    let list = document.getElementById("taskList");
-    list.innerHTML = "";
-
-    let tasks = JSON.parse(localStorage.getItem("tasks")) || [];
-
-    tasks.forEach(function(task) {
-        let li = document.createElement("li");
-        li.textContent = task;
-        list.appendChild(li);
-    });
+.box {
+  margin: 20px;
 }
 
-window.onload = showTasks;
+input, button {
+  padding: 10px;
+  margin: 5px;
+  border-radius: 5px;
+  border: 1px solid #ccc;
+}
+
+button {
+  background: #4CAF50;
+  color: white;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #45a049;
+}
+
+ul {
+  list-style: none;
+  padding: 0;
+}
+
+li {
+  background: white;
+  margin: 8px auto;
+  padding: 10px;
+  width: 60%;
+  border-radius: 8px;
+}
+
+.progress {
+  width: 60%;
+  height: 20px;
+  background: #ddd;
+  margin: auto;
+  border-radius: 10px;
+}
+
+#bar {
+  height: 100%;
+  width: 0%;
+  background: green;
+  border-radius: 10px;
+}

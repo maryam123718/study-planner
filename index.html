@@ -1,26 +1,29 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Study Planner</title>
-    <link rel="stylesheet" href="style.css">
+  <title>Study Planner</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<h2>Login</h2>
+<h1>📚 Study Planner</h1>
 
-<input type="text" id="username" placeholder="Username">
-<input type="password" id="password" placeholder="Password">
-
-<button onclick="login()">Login</button>
-
-<div id="mainApp" style="display:none;">
-    <h1>📚 Smart Study Planner</h1>
-
-    <input type="text" id="taskInput" placeholder="Add task">
-    <button onclick="addTask()">Add</button>
-
-    <ul id="taskList"></ul>
+<div class="box">
+  <input type="text" id="task" placeholder="Enter task">
+  <input type="date" id="date">
+  <button onclick="addTask()">Add</button>
 </div>
+
+<ul id="list"></ul>
+
+<h3>Progress</h3>
+<div class="progress">
+  <div id="bar"></div>
+</div>
+
+<h3>⏱ Pomodoro Timer</h3>
+<p id="timer">25:00</p>
+<button onclick="startTimer()">Start</button>
 
 <script src="script.js"></script>
 </body>
